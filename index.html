@@ -67,22 +67,24 @@ h1 span { display: block; font-weight: 300; }
 
 /* yellow bars */
 .bar { background: var(--amber); color: #1a1a1a; border-radius: 2px; margin: 0 0 var(--gap); }
-.bar .lab { display: flex; align-items: center; gap: 8px; padding: 8px 14px 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-.bar .lab i { display: inline-grid; place-items: center; width: 16px; height: 16px; border: 1.5px solid #1a1a1a; border-radius: 50%; font-style: normal; font-size: 11px; }
+.bar .lab { display: flex; align-items: center; padding: 8px 14px 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
 .bar p { margin: 0; padding: 6px 14px 12px; font-size: 15px; }
 .bar strong { font-weight: 700; }
+.bar.note { background: var(--card); color: var(--text); }
+.bar.note .lab { color: var(--acid); }
+.bar.note strong { color: var(--acid); }
+.card .bar.note { background: #2c2c2c; }
 
 /* grid of cards */
 .grid { display: grid; gap: var(--gap); grid-template-columns: repeat(12, 1fr); margin-bottom: var(--gap); }
 .card { background: var(--card); border-radius: 2px; overflow: hidden; display: flex; flex-direction: column; }
-.head { padding: 6px 12px; font-size: 13px; font-weight: 700; color: #1a1a1a; background: var(--h, #555); }
-.head.dark { color: var(--text); }
+.head { padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--muted); background: #2c2c2c; border-bottom: 1px solid #3f3f3f; }
 .card .txt { padding: 14px 16px 16px; }
 .card .txt p { margin: 0; color: var(--text); font-size: 15px; }
 .step { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text); margin: 0 0 8px; }
 .well { background: var(--inset); margin: 0 12px 12px; border-radius: 2px; display: flex; align-items: center; justify-content: center; flex: 1; overflow: hidden; }
 .well img { max-height: 380px; width: auto; }
-.well.ui { padding: 12px; outline: 1.5px solid var(--acid); outline-offset: -1.5px; }
+.well.ui { padding: 12px; }
 .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; }
 .s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
 
@@ -105,7 +107,8 @@ h2 span { font-weight: 300; }
 /* maps */
 .card.map .txt p { color: var(--muted); }
 .map code { display: block; margin-top: 8px; font: 13px/1.4 ui-monospace, Consolas, monospace; color: #8d8d8d; }
-.strip { padding: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; align-content: center; background: #2a2a2a; }
+.tiles i { display: block; aspect-ratio: 300 / 341; background: url(img/maps.jpg) no-repeat; background-size: 600% 100%; background-position: calc(var(--i) * 20%) 0; }
 .small { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
 
 /* pricing */
@@ -163,15 +166,15 @@ footer a:hover { color: var(--acid); }
     </div>
 
     <div class="bar" role="note">
-      <div class="lab"><i aria-hidden="true">!</i>Attention</div>
+      <div class="lab">Attention</div>
       <p><strong>Woodly makes masks, not a texture pack.</strong> The photo-real wood on this page comes from my own photos: a plywood edge in Custom Texture and a veneer in Face Texture. No textures ship with the add-on.</p>
     </div>
 
     <div class="grid">
       <div class="card s8">
         <div class="heads2">
-          <div class="head" style="--h: var(--c-bands)">Mask</div>
-          <div class="head" style="--h: var(--acid)">With your photos</div>
+          <div class="head">Mask</div>
+          <div class="head">With your photos</div>
         </div>
         <div class="slider" tabindex="0" role="slider" aria-label="Compare the baked mask with the textured result" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
           <img src="img/masks.jpg" alt="Gun stock showing Woodly's black-and-white Bands mask">
@@ -180,7 +183,7 @@ footer a:hover { color: var(--acid); }
         </div>
       </div>
       <div class="card s4 rule">
-        <div class="head dark" style="--h: #4a4a4a">Rule</div>
+        <div class="head">Rule</div>
         <div class="txt">
           <p>Every layer follows <span class="hl">one Empty</span>. Move or rotate it, and the plies move through all parts as if cut from one board.</p>
           <p>Where a surface cuts the plies at an angle, they show up as <span class="hl">contour lines</span>. Flat faces stay clean or carry your veneer.</p>
@@ -205,22 +208,22 @@ footer a:hover { color: var(--acid); }
       </div>
       <div class="card s7">
         <div class="txt"><p class="step">Step 04</p><p>Import the PNGs into <span class="hl">Substance Painter</span>. Use them as layer masks, or put the Custom map into Base Color for ready-made wood.</p></div>
-        <div class="well strip"><img src="img/maps.jpg" width="1800" height="341" alt="Six baked maps of the gun stock side by side"></div>
+        <div class="well tiles" role="img" aria-label="Six baked maps of the gun stock: Bands, Lines, Gradient, Layer ID, Custom Texture and Stretch"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div>
       </div>
     </div>
-    <div class="bar" role="note">
-      <div class="lab"><i aria-hidden="true">i</i>Note</div>
+    <div class="bar note" role="note">
+      <div class="lab">Note</div>
       <p>Many parts are fine: in Direct mode the parts of each Empty bake together. In my test, <strong>120 parts at 4096 took about 7 seconds</strong> instead of almost 5 minutes.</p>
     </div>
 
     <h2 id="maps"><b>Up to seven maps</b><span class="dot">.</span></h2>
     <div class="grid">
-      <div class="card map s4 m6"><div class="head" style="--h: var(--c-bands)">Bands</div><div class="txt"><p>Plies alternate black and white.</p><code>_wood_bands.png</code></div></div>
-      <div class="card map s4 m6"><div class="head" style="--h: var(--c-lines)">Lines</div><div class="txt"><p>Glue lines between plies, the same width on every face.</p><code>_wood_lines.png</code></div></div>
-      <div class="card map s4 m6"><div class="head" style="--h: var(--c-gradient)">Gradient</div><div class="txt"><p>0 to 1 across each ply.</p><code>_wood_gradient.png</code></div></div>
-      <div class="card map s4 m6"><div class="head" style="--h: var(--c-id)">Layer ID</div><div class="txt"><p>A different grey for each ply or ring.</p><code>_wood_id.png</code></div></div>
-      <div class="card map s4 m6"><div class="head" style="--h: var(--c-stretch)">Stretch</div><div class="txt"><p>White where faces run along the sheets.</p><code>_wood_stretch.png</code></div></div>
-      <div class="card map s4 m6"><div class="head" style="--h: var(--c-custom)">Custom and Roughness</div><div class="txt"><p>Your edge photo laid along the layers, with veneer on flat faces. Baked when you give Woodly your own photos.</p><code>_wood_custom.png, _wood_roughness.png</code></div></div>
+      <div class="card map s4 m6"><div class="head">Bands</div><div class="txt"><p>Plies alternate black and white.</p><code>_wood_bands.png</code></div></div>
+      <div class="card map s4 m6"><div class="head">Lines</div><div class="txt"><p>Glue lines between plies, the same width on every face.</p><code>_wood_lines.png</code></div></div>
+      <div class="card map s4 m6"><div class="head">Gradient</div><div class="txt"><p>0 to 1 across each ply.</p><code>_wood_gradient.png</code></div></div>
+      <div class="card map s4 m6"><div class="head">Layer ID</div><div class="txt"><p>A different grey for each ply or ring.</p><code>_wood_id.png</code></div></div>
+      <div class="card map s4 m6"><div class="head">Stretch</div><div class="txt"><p>White where faces run along the sheets.</p><code>_wood_stretch.png</code></div></div>
+      <div class="card map s4 m6"><div class="head">Custom and Roughness</div><div class="txt"><p>Your edge photo laid along the layers, with veneer on flat faces. Baked when you give Woodly your own photos.</p><code>_wood_custom.png, _wood_roughness.png</code></div></div>
     </div>
     <p class="small">16-bit PNGs, 1024 to 8192 pixels. All maps come from the same layers, so their edges line up exactly.</p>
 
@@ -232,7 +235,7 @@ footer a:hover { color: var(--acid); }
     <h2 id="buy"><b>One payment</b><span>, no subscription</span><span class="dot">.</span></h2>
     <div class="grid">
       <div class="card price s5">
-        <div class="head" style="--h: var(--acid)">Woodly 1.0</div>
+        <div class="head">Woodly 1.0</div>
         <div class="txt">
           <p class="amount">$20</p>
           <p class="sub">One-time purchase. Download right after checkout.</p>
@@ -246,15 +249,15 @@ footer a:hover { color: var(--acid); }
         </ul>
       </div>
       <div class="card s7">
-        <div class="head dark" style="--h: #4a4a4a">Requirements</div>
+        <div class="head">Requirements</div>
         <ul class="list first">
           <li><strong>Blender 5.3.0</strong> or newer</li>
           <li>A UV map on the model you bake onto</li>
           <li>Baking uses Cycles. Woodly switches to it and puts your settings back.</li>
           <li>Your own wood photos for the Custom look. No textures included.</li>
         </ul>
-        <div class="bar" role="note" style="margin: auto 12px 12px">
-          <div class="lab"><i aria-hidden="true">i</i>Note</div>
+        <div class="bar note" role="note" style="margin: auto 12px 12px">
+          <div class="lab">Note</div>
           <p>Tested on Windows 11 with Blender 5.3.1. macOS and Linux should work, but I haven't tested them yet.</p>
         </div>
       </div>
