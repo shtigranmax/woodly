@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#262626">
 <title>Woodly: plywood layers and wood rings for Blender</title>
 <meta name="description" content="Woodly is a Blender add-on that draws plywood layers and tree rings through any model and bakes them to masks for Substance Painter.">
 <meta property="og:title" content="Woodly: plywood layers and wood rings for Blender">
@@ -11,314 +11,272 @@
 <meta property="og:image" content="https://shtigranmax.github.io/woodly/img/custom.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:     #000;
-  --panel:  #0d0d0d;
-  --edge:   #262626;
-  --text:   #f2f2f2;
-  --muted:  #9a9a9a;
+  --page:   #262626;   /* article page grey */
+  --card:   #333333;   /* panels */
+  --inset:  #3d3d3d;   /* image wells, same grey as the renders */
+  --text:   #f0f0f0;
+  --muted:  #b4b4b4;
+  --acid:   #d9f200;   /* brand accent */
+  --amber:  #ffd22e;   /* attention / note bars */
   --birch:  #e6cfac;
+  --gap:    8px;
   /* one colour per map */
-  --c-bands:    #f2f2f2;
-  --c-lines:    #e8913a;
-  --c-gradient: #4fb3e8;
-  --c-id:       #b07ce8;
-  --c-stretch:  #7cbf3a;
+  --c-bands:    #f0f0f0;
+  --c-lines:    #f29b4b;
+  --c-gradient: #5bbcf0;
+  --c-id:       #b98cf0;
+  --c-stretch:  #8fd14f;
   --c-custom:   #e6cfac;
-  --c-rough:    #e8d34f;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--bg); color: var(--text); font: 300 17px/1.6 "Archivo", system-ui, sans-serif; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 16px/1.55 "Ubuntu", system-ui, sans-serif; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-a:focus-visible, .slider:focus-visible, .tab:focus-visible { outline: 2px solid var(--birch); outline-offset: 3px; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-
-/* mono labels and buttons */
-.mono { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
-.btn {
-  display: inline-flex; align-items: center; gap: 14px; padding: 11px 16px; border-radius: 4px;
-  font-family: var(--mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
-  border: 1px solid var(--text);
-}
-.btn::after { content: ">"; }
-.btn.solid { background: var(--birch); color: #111; border-color: var(--birch); }
-.btn.solid:hover { background: #f3e0c2; }
-.btn.line { color: var(--text); }
-.btn.line:hover { background: #1a1a1a; }
-.btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+a:focus-visible, .slider:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+.page { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.hl { color: var(--acid); }
+.dot { color: var(--acid); }
 
 /* header */
-.bar {
-  position: sticky; top: 0; z-index: 5; margin: 12px auto 0; max-width: 1180px;
-  box-shadow: 0 -12px 0 0 #000;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 10px 12px 10px 16px; background: #141414; border: 1px solid var(--edge); border-radius: 4px;
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+.logo { font-weight: 700; font-size: 22px; text-decoration: none; letter-spacing: -.01em; }
+header nav { display: flex; gap: 22px; font-size: 15px; }
+header nav a { color: var(--muted); text-decoration: none; }
+header nav a:hover { color: var(--text); }
+.btn {
+  display: inline-block; padding: 11px 20px; border-radius: 3px; font-weight: 700; font-size: 15px;
+  text-decoration: none; background: var(--acid); color: #111;
 }
-.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -.01em; }
-.bar nav { display: flex; gap: 20px; }
-.bar nav a { color: var(--muted); text-decoration: none; }
-.bar nav a:hover { color: var(--text); }
+.btn:hover { background: #e8ff4d; }
+.btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px #6a6a6a; }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--acid); }
+.btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 
-/* hero */
-.hero { text-align: center; padding: 110px 0 56px; }
-h1 { font-weight: 400; font-size: clamp(40px, 7vw, 84px); line-height: 1.04; letter-spacing: -.03em; margin: 0 auto 26px; max-width: 13ch; }
-.lede { color: var(--muted); font-size: 18px; max-width: 46ch; margin: 0 auto 34px; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+/* title block, like the article heading */
+.title { padding: 46px 0 30px; }
+h1 { margin: 0 0 22px; color: var(--acid); font-size: clamp(40px, 6.2vw, 72px); line-height: 1.02; letter-spacing: -.015em; }
+h1 b { display: block; font-weight: 700; }
+h1 span { display: block; font-weight: 300; }
+.lede { max-width: 56ch; color: var(--text); font-size: 18px; margin: 0 0 26px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* map tabs + viewport */
-.tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-top: 0; }
-.tab {
-  display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #141414; color: var(--text);
-  border: 0; cursor: pointer; text-align: left; font: inherit; letter-spacing: inherit; text-transform: inherit;
-}
-.tab[aria-pressed="true"] { background: #2a2116; }
-.sq { display: inline-block; width: 14px; height: 14px; border-radius: 2px; flex: none; background: var(--c, #fff); }
-.viewport { border: 1px solid var(--edge); border-top: 0; }
-.slider {
-  position: relative; aspect-ratio: 1650 / 930; overflow: hidden;
-  cursor: ew-resize; user-select: none; touch-action: pan-y; --pos: 50%;
-}
+/* yellow bars */
+.bar { background: var(--amber); color: #1a1a1a; border-radius: 2px; margin: 0 0 var(--gap); }
+.bar .lab { display: flex; align-items: center; gap: 8px; padding: 8px 14px 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.bar .lab i { display: inline-grid; place-items: center; width: 16px; height: 16px; border: 1.5px solid #1a1a1a; border-radius: 50%; font-style: normal; font-size: 11px; }
+.bar p { margin: 0; padding: 6px 14px 12px; font-size: 15px; }
+.bar strong { font-weight: 700; }
+
+/* grid of cards */
+.grid { display: grid; gap: var(--gap); grid-template-columns: repeat(12, 1fr); margin-bottom: var(--gap); }
+.card { background: var(--card); border-radius: 2px; overflow: hidden; display: flex; flex-direction: column; }
+.head { padding: 6px 12px; font-size: 13px; font-weight: 700; color: #1a1a1a; background: var(--h, #555); }
+.head.dark { color: var(--text); }
+.card .txt { padding: 14px 16px 16px; }
+.card .txt p { margin: 0; color: var(--text); font-size: 15px; }
+.step { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text); margin: 0 0 8px; }
+.well { background: var(--inset); margin: 0 12px 12px; border-radius: 2px; display: flex; align-items: center; justify-content: center; flex: 1; overflow: hidden; }
+.well img { max-height: 380px; width: auto; }
+.well.ui { padding: 12px; outline: 1.5px solid var(--acid); outline-offset: -1.5px; }
+.s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s7 { grid-column: span 7; }
+.s8 { grid-column: span 8; } .s12 { grid-column: span 12; }
+
+/* comparison */
+.slider { position: relative; aspect-ratio: 1650 / 930; overflow: hidden; cursor: ew-resize; user-select: none; touch-action: pan-y; --pos: 50%; }
 .slider img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .slider .after { clip-path: inset(0 0 0 var(--pos)); }
-.ply {
-  position: absolute; top: 0; bottom: 0; left: var(--pos); width: 12px; transform: translateX(-50%);
-  background: repeating-linear-gradient(90deg, var(--birch) 0 3px, #8a4630 3px 4px, #d3b386 4px 7px, #8a4630 7px 8px);
-}
-.ply::after {
-  content: "< >"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  font-family: var(--mono); font-size: 12px; color: #111; background: var(--birch); padding: 5px 8px; border-radius: 3px; white-space: nowrap;
-}
-.vp-cap { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 0; color: var(--muted); }
+.ply { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 12px; transform: translateX(-50%);
+  background: repeating-linear-gradient(90deg, var(--birch) 0 3px, #8a4630 3px 4px, #d3b386 4px 7px, #8a4630 7px 8px); }
+.ply::after { content: "< >"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap;
+  font-size: 13px; font-weight: 700; color: #111; background: var(--acid); padding: 4px 8px; border-radius: 2px; }
+.heads2 { display: grid; grid-template-columns: 1fr 1fr; }
+.card.rule .txt p + p { margin-top: 10px; }
 
-/* honest note */
-.note { margin: 64px auto 0; max-width: 760px; padding: 18px 22px; border: 1px solid var(--edge); border-left: 3px solid var(--birch); background: var(--panel); }
-.note p { margin: 0; color: var(--muted); }
-.note strong { color: var(--text); font-weight: 500; }
-
-/* sections */
-section { padding: 130px 0 0; }
-.kicker { display: inline-block; padding: 4px 8px; border: 1px solid var(--birch); color: var(--birch); margin-bottom: 20px; }
-h2 { font-weight: 400; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 18px; max-width: 18ch; }
-.intro { color: var(--muted); max-width: 52ch; margin: 0 0 70px; }
-
-.row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; padding: 0 0 80px; }
-.row.flip .pic { order: 2; }
-.pic { display: flex; justify-content: center; }
-.pic img { max-height: 420px; width: auto; }
-.row h3 { font-weight: 400; font-size: 30px; line-height: 1.15; letter-spacing: -.015em; margin: 14px 0 12px; }
-.row p { color: var(--muted); margin: 0; max-width: 42ch; }
-.row .sq { width: 18px; height: 18px; }
+/* section titles */
+h2 { margin: 64px 0 18px; color: var(--acid); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; letter-spacing: -.01em; }
+h2 b { font-weight: 700; }
+h2 span { font-weight: 300; }
 
 /* maps */
-.strip { }
-.maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border-top: 1px solid var(--edge); border-left: 1px solid var(--edge); margin-top: 24px; }
-.map { padding: 22px 22px 24px; border-right: 1px solid var(--edge); border-bottom: 1px solid var(--edge); }
-.map .head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.map p { margin: 0; color: var(--muted); font-size: 15px; }
-.map code { font-family: var(--mono); font-size: 12px; color: #8c8c8c; display: block; margin-top: 10px; }
-
-/* video */
-.video { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--edge); background: var(--panel); }
-.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.card.map .txt p { color: var(--muted); }
+.map code { display: block; margin-top: 8px; font: 13px/1.4 ui-monospace, Consolas, monospace; color: #8d8d8d; }
+.strip { padding: 12px; }
+.small { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
 
 /* pricing */
-.price-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: stretch; }
-.card { border: 1px solid var(--edge); background: var(--panel); display: flex; flex-direction: column; }
-.card .top { padding: 10px 16px; border-bottom: 1px solid var(--edge); color: var(--muted); }
-.card.main { border-color: var(--birch); }
-.card.main .top { background: var(--birch); color: #111; }
-.card .body { padding: 26px 22px; }
-.amount { font-size: 56px; font-weight: 400; letter-spacing: -.03em; line-height: 1; display: flex; align-items: baseline; gap: 10px; }
-.amount .mono { font-size: 12px; border: 1px solid var(--birch); color: var(--birch); padding: 2px 6px; }
-.card .sub { margin: 10px 0 22px; }
-.card ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--edge); }
-.card li { padding: 11px 22px 11px 40px; position: relative; color: var(--muted); border-bottom: 1px solid var(--edge); font-size: 15px; }
-.card li::before { content: ""; position: absolute; left: 22px; top: 19px; width: 7px; height: 7px; background: var(--birch); }
-.card li strong { color: var(--text); font-weight: 500; }
+.price .txt { padding: 20px 18px; }
+.card .txt p.amount { font-size: 60px; font-weight: 700; line-height: 1; letter-spacing: -.02em; margin: 0 0 6px; }
+.card .txt p.sub { color: var(--muted); margin: 0 0 18px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { position: relative; padding: 10px 16px 10px 34px; border-top: 1px solid #3f3f3f; font-size: 15px; color: var(--muted); }
+.list li::before { content: ""; position: absolute; left: 16px; top: 18px; width: 7px; height: 7px; background: var(--acid); }
+.list li strong { color: var(--text); font-weight: 500; }
+.list.first li:first-child { border-top: 0; }
 
-footer { margin-top: 140px; border-top: 1px solid var(--edge); padding: 28px 0 40px; color: var(--muted); }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-footer a { text-decoration: none; color: var(--muted); }
-footer a:hover { color: var(--text); }
-footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
+.video { position: relative; aspect-ratio: 16 / 9; background: var(--inset); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-@media (max-width: 860px) {
-  .bar nav { display: none; }
-  .row, .row.flip, .price-grid { grid-template-columns: 1fr; gap: 26px; }
-  .row.flip .pic { order: 0; }
-  .hero { padding-top: 80px; }
-  section { padding-top: 96px; }
+footer { text-align: center; padding: 70px 0 46px; color: var(--muted); font-size: 14px; }
+footer .logo { display: inline-block; margin-bottom: 10px; color: var(--text); }
+footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; margin-bottom: 10px; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--acid); }
+
+@media (max-width: 900px) {
+  .s4, .s5, .s7, .s8 { grid-column: span 12; }
+  .m6 { grid-column: span 6; }
+  header nav { display: none; }
 }
-@media (max-width: 520px) {
-  .wrap { padding: 0 16px; }
-  .bar { margin: 8px 8px 0; }
-  .vp-cap { flex-direction: column; gap: 4px; }
-  .ply::after { content: "<>"; padding: 4px 6px; }
+@media (max-width: 560px) {
+  .page { padding: 0 14px; }
+  .m6 { grid-column: span 12; }
+  .ply::after { content: "<>"; padding: 3px 6px; }
 }
 </style>
 </head>
 <body>
-<header class="bar">
-  <a class="logo" href="#">
-    Woodly
-  </a>
-  <nav class="mono" aria-label="Page">
-    <a href="#features">Features</a>
-    <a href="#maps">Maps</a>
-    <a href="#lesson">Lesson</a>
-    <a href="#buy">Pricing</a>
-  </nav>
-  <a class="btn solid" data-buy href="#buy">Buy $20</a>
-</header>
+<div class="page">
+  <header>
+    <a class="logo" href="#">Woodly<span class="dot">.</span></a>
+    <nav aria-label="Page">
+      <a href="#steps">Steps</a>
+      <a href="#maps">Maps</a>
+      <a href="#lesson">Lesson</a>
+      <a href="#buy">Pricing</a>
+    </nav>
+    <a class="btn" data-buy href="#buy">Buy $20</a>
+  </header>
 
-<main>
-  <div class="wrap hero">
-    <h1>Plywood layers on any model.</h1>
-    <p class="lede">Stop painting plies by hand. Woodly draws them through your model and bakes them to masks for Substance Painter.</p>
-    <div class="actions">
-      <a class="btn solid" data-buy href="#buy">Buy Woodly</a>
-      <a class="btn line" href="#lesson">Watch the lesson</a>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="tabs mono" role="group" aria-label="Show one side of the comparison">
-      <button type="button" class="tab" aria-pressed="false" data-pos="100" style="--c: var(--c-bands)"><span class="sq"></span>Bands mask</button>
-      <button type="button" class="tab" aria-pressed="false" data-pos="0" style="--c: var(--c-custom)"><span class="sq"></span>Custom with your photos</button>
-    </div>
-    <div class="viewport">
-      <div class="slider" tabindex="0" role="slider" aria-label="Compare the baked mask with the textured result" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-        <img src="img/masks.jpg" alt="Gun stock showing Woodly's black-and-white Bands mask">
-        <img class="after" src="img/custom.jpg" alt="The same gun stock textured as plywood with the author's own edge and veneer photos">
-        <div class="ply" aria-hidden="true"></div>
+  <main>
+    <div class="title">
+      <h1><b>Plywood Layers</b><span>on any model, baked to masks</span></h1>
+      <p class="lede">Stop painting plies by hand. Woodly is a Blender add-on that draws plywood layers and tree rings through your model and bakes them to masks for Substance Painter.</p>
+      <div class="actions">
+        <a class="btn" data-buy href="#buy">Buy Woodly for $20</a>
+        <a class="btn ghost" href="#lesson">Watch the lesson</a>
       </div>
     </div>
-    <div class="vp-cap mono"><span>Drag the edge or pick a tab</span><span>Same model, same view</span></div>
 
-    <div class="note">
-      <p><strong>Woodly makes masks, not a texture pack.</strong> The photo-real wood here comes from my own photos: a plywood edge in Custom Texture and a veneer in Face Texture. No textures ship with the add-on, so you get that look with your own wood photos.</p>
+    <div class="bar" role="note">
+      <div class="lab"><i aria-hidden="true">!</i>Attention</div>
+      <p><strong>Woodly makes masks, not a texture pack.</strong> The photo-real wood on this page comes from my own photos: a plywood edge in Custom Texture and a veneer in Face Texture. No textures ship with the add-on.</p>
     </div>
-  </div>
 
-  <section id="features">
-    <div class="wrap">
-      <span class="kicker mono">How it works</span>
-      <h2>From an Empty to baked masks.</h2>
-      <p class="intro">Everything happens in the Blender viewport. Woodly swaps your materials only while you preview, and gives them back when you exit.</p>
-
-      <div class="row">
-        <div class="pic"><img src="img/panel.png" width="452" height="620" alt="The Woodly panel in Blender with Empty, Preview and Layers settings"></div>
-        <div>
-          <span class="sq" style="--c: var(--c-lines)"></span>
-          <h3>One Empty drives every part</h3>
-          <p>Select your parts and click New Plywood or New Rings. Move or rotate the Empty to aim the sheets, and the layers run through all parts as if cut from one board. Spacing, wave and jitter update live.</p>
+    <div class="grid">
+      <div class="card s8">
+        <div class="heads2">
+          <div class="head" style="--h: var(--c-bands)">Mask</div>
+          <div class="head" style="--h: var(--acid)">With your photos</div>
+        </div>
+        <div class="slider" tabindex="0" role="slider" aria-label="Compare the baked mask with the textured result" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="img/masks.jpg" alt="Gun stock showing Woodly's black-and-white Bands mask">
+          <img class="after" src="img/custom.jpg" alt="The same gun stock textured as plywood with the author's own edge and veneer photos">
+          <div class="ply" aria-hidden="true"></div>
         </div>
       </div>
-
-      <div class="row flip">
-        <div class="pic"><img src="img/veneer.jpg" width="760" height="520" alt="Close-up of veneer on a flat face with layer contours around a hole"></div>
-        <div>
-          <span class="sq" style="--c: var(--c-custom)"></span>
-          <h3>Contours where the surface cuts the plies</h3>
-          <p>On rounded edges, bevels and holes the layers show up like contour lines on a map. Flat faces along the sheets stay clean, or carry a veneer photo if you give Woodly one.</p>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="pic"><img src="img/bake.png" width="452" height="372" alt="The Bake panel with resolution, mode and progress"></div>
-        <div>
-          <span class="sq" style="--c: var(--c-gradient)"></span>
-          <h3>Bake from high-poly or straight onto UVs</h3>
-          <p>Direct mode bakes each mesh onto its own UVs. High to Low bakes your detailed model onto the low-poly. 120 parts took about 7 seconds at 4096 in my tests.</p>
+      <div class="card s4 rule">
+        <div class="head dark" style="--h: #4a4a4a">Rule</div>
+        <div class="txt">
+          <p>Every layer follows <span class="hl">one Empty</span>. Move or rotate it, and the plies move through all parts as if cut from one board.</p>
+          <p>Where a surface cuts the plies at an angle, they show up as <span class="hl">contour lines</span>. Flat faces stay clean or carry your veneer.</p>
+          <p>Drag the wooden edge to compare.</p>
         </div>
       </div>
     </div>
-  </section>
 
-  <section id="maps">
-    <div class="wrap">
-      <span class="kicker mono">Maps</span>
-      <h2>Up to seven maps from the same layers.</h2>
-      <p class="intro">Every map comes from the same layers, so their edges line up exactly. 16-bit PNGs, 1024 to 8192 pixels, ready for Substance Painter. Custom and Roughness are baked when you give Woodly your own photos.</p>
-      <div class="strip"><img src="img/maps.jpg" width="1800" height="341" alt="Six baked maps of the gun stock side by side"></div>
-      <div class="vp-cap mono"><span>Baked at 2048, high-poly onto low-poly</span></div>
-      <div class="maps">
-        <div class="map"><div class="head mono"><span class="sq" style="--c: var(--c-bands)"></span>Bands</div><p>Plies alternate black and white.</p><code>_wood_bands.png</code></div>
-        <div class="map"><div class="head mono"><span class="sq" style="--c: var(--c-lines)"></span>Lines</div><p>Glue lines between plies, the same width on every face.</p><code>_wood_lines.png</code></div>
-        <div class="map"><div class="head mono"><span class="sq" style="--c: var(--c-gradient)"></span>Gradient</div><p>0 to 1 across each ply.</p><code>_wood_gradient.png</code></div>
-        <div class="map"><div class="head mono"><span class="sq" style="--c: var(--c-id)"></span>Layer ID</div><p>A different grey for each ply or ring.</p><code>_wood_id.png</code></div>
-        <div class="map"><div class="head mono"><span class="sq" style="--c: var(--c-stretch)"></span>Stretch</div><p>White where faces run along the sheets.</p><code>_wood_stretch.png</code></div>
-        <div class="map"><div class="head mono"><span class="sq" style="--c: var(--c-custom)"></span>Custom</div><p>Your own edge photo laid along the layers, in colour, with veneer on flat faces.</p><code>_wood_custom.png</code></div>
-        <div class="map"><div class="head mono"><span class="sq" style="--c: var(--c-rough)"></span>Roughness</div><p>Made from your roughness image, in the same layout as Custom.</p><code>_wood_roughness.png</code></div>
+    <h2 id="steps"><b>How it works</b><span class="dot">.</span></h2>
+    <div class="grid">
+      <div class="card s5">
+        <div class="txt"><p class="step">Step 01</p><p>Select your parts and click <span class="hl">New Plywood</span> or <span class="hl">New Rings</span>. Woodly adds one Empty that drives all of them.</p></div>
+        <div class="well ui"><img src="img/panel.png" width="452" height="620" alt="The Woodly panel in Blender with Empty, Preview and Layers settings"></div>
+      </div>
+      <div class="card s7">
+        <div class="txt"><p class="step">Step 02</p><p>Turn on <span class="hl">Preview</span> and shape the layers: <span class="hl">Spacing</span>, <span class="hl">Wave</span> and <span class="hl">Jitter</span> update live. Add your edge photo in Custom Texture and a veneer in Face Texture.</p></div>
+        <div class="well"><img src="img/veneer.jpg" width="760" height="520" alt="Close-up of veneer on a flat face with layer contours around a hole"></div>
+      </div>
+      <div class="card s5">
+        <div class="txt"><p class="step">Step 03</p><p>Click <span class="hl">Bake Woodly Maps</span>. Use <span class="hl">Direct</span> to bake onto each mesh's UVs, or <span class="hl">High to Low</span> to bake your high-poly onto the low-poly.</p></div>
+        <div class="well ui"><img src="img/bake.png" width="452" height="372" alt="The Bake panel with resolution, mode and progress"></div>
+      </div>
+      <div class="card s7">
+        <div class="txt"><p class="step">Step 04</p><p>Import the PNGs into <span class="hl">Substance Painter</span>. Use them as layer masks, or put the Custom map into Base Color for ready-made wood.</p></div>
+        <div class="well strip"><img src="img/maps.jpg" width="1800" height="341" alt="Six baked maps of the gun stock side by side"></div>
       </div>
     </div>
-  </section>
-
-  <section id="lesson">
-    <div class="wrap">
-      <span class="kicker mono">Lesson</span>
-      <h2>See it in two minutes.</h2>
-      <p class="intro">The whole workflow on one model: add the Empty, preview, bake from high-poly to low-poly.</p>
-      <div class="video" id="video"></div>
+    <div class="bar" role="note">
+      <div class="lab"><i aria-hidden="true">i</i>Note</div>
+      <p>Many parts are fine: in Direct mode the parts of each Empty bake together. In my test, <strong>120 parts at 4096 took about 7 seconds</strong> instead of almost 5 minutes.</p>
     </div>
-  </section>
 
-  <section id="buy">
-    <div class="wrap">
-      <span class="kicker mono">Pricing</span>
-      <h2>One payment. No subscription.</h2>
-      <p class="intro">You get the add-on and the guide right after checkout.</p>
-      <div class="price-grid">
-        <div class="card main">
-          <div class="top mono">Woodly 1.0</div>
-          <div class="body">
-            <div class="amount">$20 <span class="mono">USD</span></div>
-            <p class="sub mono">One-time purchase</p>
-            <a class="btn solid" data-buy href="#buy">Buy Woodly</a>
-          </div>
-          <ul>
-            <li><strong>Woodly.zip</strong>: install with Get Extensions › Install from Disk</li>
-            <li><strong>User guide</strong> (PDF)</li>
-            <li>Plywood and Rings modes, live preview</li>
-            <li>All seven maps, Direct and High to Low bake</li>
-          </ul>
+    <h2 id="maps"><b>Up to seven maps</b><span class="dot">.</span></h2>
+    <div class="grid">
+      <div class="card map s4 m6"><div class="head" style="--h: var(--c-bands)">Bands</div><div class="txt"><p>Plies alternate black and white.</p><code>_wood_bands.png</code></div></div>
+      <div class="card map s4 m6"><div class="head" style="--h: var(--c-lines)">Lines</div><div class="txt"><p>Glue lines between plies, the same width on every face.</p><code>_wood_lines.png</code></div></div>
+      <div class="card map s4 m6"><div class="head" style="--h: var(--c-gradient)">Gradient</div><div class="txt"><p>0 to 1 across each ply.</p><code>_wood_gradient.png</code></div></div>
+      <div class="card map s4 m6"><div class="head" style="--h: var(--c-id)">Layer ID</div><div class="txt"><p>A different grey for each ply or ring.</p><code>_wood_id.png</code></div></div>
+      <div class="card map s4 m6"><div class="head" style="--h: var(--c-stretch)">Stretch</div><div class="txt"><p>White where faces run along the sheets.</p><code>_wood_stretch.png</code></div></div>
+      <div class="card map s4 m6"><div class="head" style="--h: var(--c-custom)">Custom and Roughness</div><div class="txt"><p>Your edge photo laid along the layers, with veneer on flat faces. Baked when you give Woodly your own photos.</p><code>_wood_custom.png, _wood_roughness.png</code></div></div>
+    </div>
+    <p class="small">16-bit PNGs, 1024 to 8192 pixels. All maps come from the same layers, so their edges line up exactly.</p>
+
+    <section id="lesson">
+      <h2><b>See it in two minutes</b><span class="dot">.</span></h2>
+      <div class="grid"><div class="card s12"><div class="video" id="video"></div></div></div>
+    </section>
+
+    <h2 id="buy"><b>One payment</b><span>, no subscription</span><span class="dot">.</span></h2>
+    <div class="grid">
+      <div class="card price s5">
+        <div class="head" style="--h: var(--acid)">Woodly 1.0</div>
+        <div class="txt">
+          <p class="amount">$20</p>
+          <p class="sub">One-time purchase. Download right after checkout.</p>
+          <a class="btn" data-buy href="#buy">Buy Woodly</a>
         </div>
-        <div class="card">
-          <div class="top mono">Requirements</div>
-          <ul>
-            <li><strong>Blender 5.3.0</strong> or newer</li>
-            <li>A UV map on the model you bake onto</li>
-            <li>Baking uses Cycles. Woodly switches to it and puts your settings back.</li>
-            <li>Your own wood photos for the Custom look. No textures included.</li>
-            <li>Tested on Windows 11 with Blender 5.3.1. macOS and Linux should work, but I haven't tested them yet.</li>
-          </ul>
+        <ul class="list">
+          <li><strong>Woodly.zip</strong>: install with Get Extensions › Install from Disk</li>
+          <li><strong>User guide</strong> (PDF)</li>
+          <li>Plywood and Rings modes, live preview</li>
+          <li>All maps, Direct and High to Low bake</li>
+        </ul>
+      </div>
+      <div class="card s7">
+        <div class="head dark" style="--h: #4a4a4a">Requirements</div>
+        <ul class="list first">
+          <li><strong>Blender 5.3.0</strong> or newer</li>
+          <li>A UV map on the model you bake onto</li>
+          <li>Baking uses Cycles. Woodly switches to it and puts your settings back.</li>
+          <li>Your own wood photos for the Custom look. No textures included.</li>
+        </ul>
+        <div class="bar" role="note" style="margin: auto 12px 12px">
+          <div class="lab"><i aria-hidden="true">i</i>Note</div>
+          <p>Tested on Windows 11 with Blender 5.3.1. macOS and Linux should work, but I haven't tested them yet.</p>
         </div>
       </div>
     </div>
-  </section>
-</main>
+  </main>
 
-<footer>
-  <div class="wrap">
-    <span>Woodly 1.0 by Tigran Shirvanyan. GPL-3.0-or-later.</span>
-    <span class="links mono">
+  <footer>
+    <a class="logo" href="#">Woodly<span class="dot">.</span></a>
+    <nav>
       <a href="mailto:sh.tigran.max@gmail.com">Email</a>
       <a href="https://www.artstation.com/sh-tigran-max">ArtStation</a>
       <a href="https://www.linkedin.com/in/tigran-shirvanyan">LinkedIn</a>
-    </span>
-  </div>
-</footer>
+      <a href="https://www.youtube.com/@tigranshirvanyan9591">YouTube</a>
+    </nav>
+    <div>Woodly 1.0 by Tigran Shirvanyan. GPL-3.0-or-later.</div>
+  </footer>
+</div>
 
 <script>
 /* Fill these two in. Leave a value empty ("") until you have it. */
 const BUY_URL   = "https://buy.polar.sh/polar_cl_x4yW16N0OHTsPB3HhvtdrV56DC7Hk8idnelcP1DXCyy";   // Polar checkout link
-const VIDEO_URL = "";   // YouTube link to the lesson, e.g. https://youtu.be/XXXXXXXXXXX
+const VIDEO_URL = "https://youtu.be/7bZAw_LjZvQ";   // YouTube lesson
 
 document.querySelectorAll("[data-buy]").forEach(a => {
   if (BUY_URL) { a.href = BUY_URL; }
@@ -335,13 +293,7 @@ if (vid) {
 }
 
 const s = document.querySelector(".slider");
-const tabs = document.querySelectorAll(".tab");
-const set = p => {
-  p = Math.max(0, Math.min(100, p));
-  s.style.setProperty("--pos", p + "%");
-  s.setAttribute("aria-valuenow", Math.round(p));
-  tabs.forEach(t => t.setAttribute("aria-pressed", String(+t.dataset.pos === p)));
-};
+const set = p => { p = Math.max(0, Math.min(100, p)); s.style.setProperty("--pos", p + "%"); s.setAttribute("aria-valuenow", Math.round(p)); };
 const fromX = x => { const r = s.getBoundingClientRect(); set((x - r.left) / r.width * 100); };
 let drag = false;
 s.addEventListener("pointerdown", e => { drag = true; s.setPointerCapture(e.pointerId); fromX(e.clientX); });
@@ -353,7 +305,6 @@ s.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") { set(v - 5); e.preventDefault(); }
   if (e.key === "ArrowRight") { set(v + 5); e.preventDefault(); }
 });
-tabs.forEach(t => t.addEventListener("click", () => set(+t.dataset.pos)));
 </script>
 </body>
 </html>
