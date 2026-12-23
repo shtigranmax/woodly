@@ -161,7 +161,7 @@ footer a:hover { color: var(--acid); }
       <a href="#max">3ds Max</a>
       <a href="#buy">Pricing</a>
     </nav>
-    <a class="btn" href="#buy">Buy <span data-price>$20</span></a>
+    <a class="btn" href="#buy">Buy <span data-price>$5</span></a>
   </header>
 
   <main>
@@ -169,7 +169,7 @@ footer a:hover { color: var(--acid); }
       <h1><b>Plywood Layers</b><span>on any model, baked to masks</span></h1>
       <p class="lede">Stop painting plies by hand. Woodly draws plywood layers and tree rings through your model and bakes them to masks for Substance Painter. For <strong>Blender</strong> and <strong>3ds Max 2026</strong>.</p>
       <div class="actions">
-        <a class="btn" href="#buy">Buy Woodly for <span data-price>$20</span></a>
+        <a class="btn" href="#buy">Buy Woodly for <span data-price>$5</span></a>
         <a class="btn ghost" href="#lesson">Watch the lesson</a>
       </div>
     </div>
@@ -262,7 +262,7 @@ footer a:hover { color: var(--acid); }
       <div class="card price s6">
         <div class="head">Woodly for Blender 1.0</div>
         <div class="txt">
-          <p class="amount" data-price>$20</p>
+          <p class="amount" data-price>$5</p>
           <p class="launch" hidden></p>
           <p class="sub">One-time purchase. Download right after checkout.</p>
           <a class="btn" data-buy="blender" href="#buy">Buy for Blender</a>
@@ -281,7 +281,7 @@ footer a:hover { color: var(--acid); }
       <div class="card price s6">
         <div class="head">Woodly for 3ds Max 1.0</div>
         <div class="txt">
-          <p class="amount" data-price>$20</p>
+          <p class="amount" data-price>$5</p>
           <p class="launch" hidden></p>
           <p class="sub">One-time purchase. Download right after checkout.</p>
           <a class="btn" data-buy="max" href="#buy">Buy for 3ds Max</a>
@@ -330,9 +330,9 @@ const BUY_URL_MAX = "https://buy.polar.sh/polar_cl_eX5SMI9aR3Un536hGqPJNvH0RUAcL
 const VIDEO_URL = "https://youtu.be/7bZAw_LjZvQ";   // YouTube lesson
 
 /* Launch discount. It shows only while LAUNCH_CODE is set and LAUNCH_ENDS
-   (last day, YYYY-MM-DD) is empty or not yet past; after that the page goes back to $20 by itself. */
+   (last day, YYYY-MM-DD) is empty or not yet past; after that the page goes back to the regular price by itself. */
 const LAUNCH_CODE  = "WOODLYLAUNCH";
-const LAUNCH_PRICE = "$15";
+const LAUNCH_PRICE = "$3.75";
 const LAUNCH_ENDS  = "2026-12-31";
 
 const launchOn = LAUNCH_CODE && (!LAUNCH_ENDS || new Date() < new Date(LAUNCH_ENDS + "T23:59:59"));
